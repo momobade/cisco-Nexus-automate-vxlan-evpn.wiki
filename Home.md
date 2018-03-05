@@ -16,8 +16,15 @@ BGP can be initialized with the basic parameters such as ASN, Router-ID, etc. BG
 VLAN class has a list of parameters that defines the VLAN in global configuration mode. VLAN class contains as well function that converts the VLAN into a VxLAN overlay. Currently the VxLAN tag is hard coded as `1110` and appended to the VLAN number. `to_l3vni` function converts the vlan into a l3vni which is used to bridge the different l2vni and allow inter-vlan routing.
 
 ## [Underlay Header](cisco-Nexus-automate-vxlan-evpn/underlay.py)
-### OSPF configuration
-OSPF has a the standard parameters defined in the initialization of the class. However the OSPF parameters are hard-coded because the timers and values will be consistent across the project and should be maintained the same for all the switches in the fabric.
+
+The Underlay header contains all the protocols used to bring up the underlay of the fabric. Below is a list of the classes defined in this package.
+
+### **OSPF** class
+OSPF has a the following parameters defined:
+* RID (string): Router-id which is used by the OSPF protocol for neighbor negotiations
+* PID (string): Process-id which is the device specific ID used to identify the OSPF process running on the device
+* interfaces (list of string): The list of interfaces participating in the OSPF protocol
+* config (string): The parameter used to consolidate all the configuration of the OSPF protocol
 
 ## [Global Header](cisco-Nexus-automate-vxlan-evpn/global_header.py)
 Global header contains the `device` class which includes the parameters that a device may contain. Each parameter represents a protocol that the device can be running.
